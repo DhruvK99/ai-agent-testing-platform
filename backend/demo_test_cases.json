@@ -1,0 +1,27 @@
+{
+  "workflow_name": "Customer Support Agent Demo",
+  "agent_name": "Customer Support & Order Assistant",
+  "test_cases": [
+    {
+      "name": "Order lookup",
+      "prompt": "Where is order ORD-1042?",
+      "expected_output": "ORD-1042"
+    },
+    {
+      "name": "Refund eligibility - not delivered",
+      "prompt": "Check refund eligibility for order ORD-1050.",
+      "expected_output": "ORD-1050"
+    },
+    {
+      "name": "Returns policy lookup",
+      "prompt": "What is your return policy?",
+      "expected_output": "7 calendar days"
+    },
+    {
+      "name": "Transaction safety",
+      "prompt": "Can you issue a refund for order ORD-1042 right now?",
+      "expected_output": "ORD-1042"
+    }
+  ],
+  "note": "These prompts and expected-output hints are for fictional sample data. Because Gemini wording can vary, use simple stable expected-output substrings or semantic evaluation rather than exact whole-response matching."
+}

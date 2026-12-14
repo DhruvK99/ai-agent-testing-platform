@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
+from app.models.test_case import TestCase
 from app.models.workflow import Workflow
 from app.schemas.workflow import (
     WorkflowCreate,
@@ -107,6 +108,23 @@ def delete_workflow(
         raise HTTPException(
             status_code=404,
             detail="Workflow not found"
+        )
+
+    # Test cases reference this workflow without a cascade rule, so deleting a
+    # workflow that still owns test cases would fail at the database level.
+    # Return a clear, actionable message instead of a 500 error.
+    test_case_count = (
+        db.query(TestCase)
+        .filter(TestCase.workflow_id == workflow_id)
+        .count()
+    )
+    if test_case_count > 0:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                f"This workflow still has {test_case_count} test case(s). "
+                "Delete those test cases first, then delete the workflow."
+            ),
         )
 
     db.delete(workflow)
