@@ -80,13 +80,14 @@ export const Dashboard: React.FC = () => {
   const passRate = decisions === 0 ? '—' : `${Math.round((passed / decisions) * 1000) / 10}%`;
   const resultsRun = runs.reduce((sum, run) => sum + run.completed_tests, 0);
 
+  const metricIconClass = 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30 border';
+
   const metrics = [
     {
       title: 'Total Agents',
       value: agents.length,
       subtext: 'Connected endpoints',
       icon: Bot,
-      color: 'from-blue-500/20 to-indigo-500/20 text-blue-400 border-blue-500/30',
       to: '/agents',
     },
     {
@@ -94,7 +95,6 @@ export const Dashboard: React.FC = () => {
       value: workflows.length,
       subtext: 'Saved flows',
       icon: GitFork,
-      color: 'from-emerald-500/20 to-teal-500/20 text-emerald-400 border-emerald-500/30',
       to: '/workflows',
     },
     {
@@ -102,7 +102,6 @@ export const Dashboard: React.FC = () => {
       value: testCases.length,
       subtext: 'Across all workflows',
       icon: FileCode,
-      color: 'from-purple-500/20 to-pink-500/20 text-purple-400 border-purple-500/30',
       to: '/test-cases',
     },
     {
@@ -110,7 +109,6 @@ export const Dashboard: React.FC = () => {
       value: resultsRun,
       subtext: 'Tests finished',
       icon: PlaySquare,
-      color: 'from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30',
       to: '/results',
     },
     {
@@ -118,7 +116,6 @@ export const Dashboard: React.FC = () => {
       value: passRate,
       subtext: 'Over decided results',
       icon: TrendingUp,
-      color: 'from-indigo-500/20 to-violet-500/20 text-indigo-400 border-indigo-500/30',
       to: '/results',
     },
   ];
@@ -145,6 +142,8 @@ export const Dashboard: React.FC = () => {
     };
   });
   const trendHasData = trend.some((item) => item.rate !== null);
+  const trendDaysWithData = trend.filter((item) => item.rate !== null).length;
+  const showTrendChart = trendDaysWithData >= 3;
 
   return (
     <div className="space-y-6">
@@ -153,33 +152,21 @@ export const Dashboard: React.FC = () => {
         <div>
           <h1 className="text-2xl font-bold text-white tracking-tight">Dashboard</h1>
           <p className="text-sm text-slate-400 mt-1">
-            Monitor your agents, workflows, test suites and evaluation results.
+            Agent evaluation and testing platform
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={() => navigate('/agents')}
-            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/70 transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" /> Add Agent
-          </button>
-          <button
-            onClick={() => navigate('/workflows')}
-            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/70 transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" /> Create Workflow
-          </button>
-          <button
-            onClick={() => navigate('/test-cases')}
-            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/70 transition-colors"
-          >
-            <Plus className="w-3.5 h-3.5" /> Create Test Case
-          </button>
           <button
             onClick={() => navigate('/test-runs')}
             className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded-lg transition-colors"
           >
             <PlaySquare className="w-3.5 h-3.5" /> Run Test Suite
+          </button>
+          <button
+            onClick={() => navigate('/agents')}
+            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800/90 hover:bg-slate-700/90 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/70 transition-colors"
+          >
+            <Plus className="w-3.5 h-3.5" /> Add Agent
           </button>
         </div>
       </div>
@@ -203,7 +190,7 @@ export const Dashboard: React.FC = () => {
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-400">{metric.title}</span>
-                <div className={`p-2 rounded-lg bg-gradient-to-br border ${metric.color}`}>
+                <div className={`p-2 rounded-lg ${metricIconClass}`}>
                   <Icon className="w-4 h-4" />
                 </div>
               </div>
@@ -420,7 +407,8 @@ export const Dashboard: React.FC = () => {
               <h2 className="text-sm font-semibold text-white">Pass Rate, Last 7 Days</h2>
             </div>
 
-            <div className="h-44 w-full flex items-end justify-between gap-2 pt-6 pb-2 px-2">
+            {showTrendChart ? (
+              <div className="h-44 w-full flex items-end justify-between gap-2 pt-6 pb-2 px-2">
               {trend.map((item, index) => (
                 <div key={`${item.label}-${index}`} className="flex-1 flex flex-col items-center gap-2 group relative">
                   <div className="absolute -top-8 bg-slate-950 border border-slate-700 text-[10px] px-2 py-1 rounded text-white opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10 whitespace-nowrap">
@@ -437,9 +425,15 @@ export const Dashboard: React.FC = () => {
                   <span className="text-[10px] text-slate-400">{item.label}</span>
                 </div>
               ))}
-            </div>
-            {!loading && !trendHasData && (
-              <p className="text-[11px] text-slate-500">No decided results in the last 7 days.</p>
+              </div>
+            ) : (
+              <p className="text-xs text-slate-500">
+                {loading
+                  ? 'Loading pass rate…'
+                  : trendHasData
+                    ? 'Not enough days with results yet. The overall pass rate is below.'
+                    : 'No decided results in the last 7 days.'}
+              </p>
             )}
             <div className="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-800/60">
               <span>Overall: <strong className="text-white">{passRate}</strong></span>
@@ -449,15 +443,12 @@ export const Dashboard: React.FC = () => {
 
           <button
             onClick={() => navigate('/state-leakage')}
-            className="w-full text-left p-4 rounded-xl bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 hover:border-amber-500/50 transition-colors space-y-2 group"
+            className="w-full text-left p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 hover:border-slate-700/80 transition-colors space-y-2 group"
           >
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-wider text-amber-400 font-semibold px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30">
-                Analysis Feature
-              </span>
-              <ArrowUpRight className="w-4 h-4 text-amber-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <h3 className="text-sm font-semibold text-white">State Leakage</h3>
+              <ArrowUpRight className="w-4 h-4 text-indigo-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </div>
-            <h3 className="text-sm font-semibold text-white">State Leakage Analysis</h3>
             <p className="text-xs text-slate-300">
               Compare test outcomes across execution orders and flag unwanted state dependencies.
             </p>

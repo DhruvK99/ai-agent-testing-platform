@@ -19,7 +19,9 @@ export const Brand: React.FC<BrandProps> = ({ size = 'sm' }) => {
         <span className={`block font-semibold tracking-tight text-white ${large ? 'text-2xl' : 'text-lg'}`}>
           AgentEval
         </span>
-        <p className={`text-slate-400 ${large ? 'text-sm' : 'text-xs'}`}>Agent testing</p>
+                <p className={`text-slate-400 ${large ? 'text-sm' : 'text-xs'}`}>
+          Agent evaluation and testing platform
+        </p>
       </div>
     </div>
   );

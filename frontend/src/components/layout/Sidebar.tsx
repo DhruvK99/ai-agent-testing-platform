@@ -29,8 +29,8 @@ const NAV_SECTIONS: NavSection[] = [
   {
     title: 'OVERVIEW',
     items: [
-      { name: 'Test Runs', path: '/', icon: LayoutDashboard },
-      { name: 'New Run', path: '/test-runs', icon: PlaySquare },
+      { name: 'Dashboard', path: '/', icon: LayoutDashboard },
+      { name: 'Test Runs', path: '/test-runs', icon: PlaySquare },
     ],
   },
   {

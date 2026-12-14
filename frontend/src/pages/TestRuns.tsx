@@ -79,9 +79,9 @@ export const TestRuns: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">New run</h1>
+        <h1 className="text-2xl font-bold text-white tracking-tight">Test Runs</h1>
         <p className="text-sm text-slate-400 mt-1">
-          Send every test case of a workflow to an agent and save each response.
+          Run every test case of a workflow and save the response.
         </p>
       </div>
 
@@ -147,7 +147,6 @@ export const TestRuns: React.FC = () => {
             <div className="pt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-t border-slate-800">
               <p className="text-[11px] text-slate-500 max-w-2xl">
                 Each test case sends one real request to the agent. The deterministic rule engine scores the reply.
-                Gemini judging and semantic similarity stay on-demand actions on the Results page.
               </p>
               <button
                 onClick={() => { void handleStartRun(); }}
