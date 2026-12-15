@@ -16,6 +16,10 @@ backend/.env
 # VS Code
 .vscode/
 
+# Freebuff local files
+.freebuff/
+.cloud-attachments/
+
 # Pytest
 .pytest_cache/
 

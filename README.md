@@ -4,6 +4,20 @@ AgentEval is a local web app for testing AI agents. You register an agent endpoi
 
 This is a development prototype. It runs on your own laptop. It is not a hosted service.
 
+## Screenshots
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+**Dashboard** — agents, workflows, test cases, recent runs, and pass rate in one place.
+
+![Test Results](docs/screenshots/results.png)
+
+**Results** — saved outputs, status, rule score, and latency for each test.
+
+![State Leakage](docs/screenshots/state-leakage.png)
+
+**State Leakage** — compare test-case orders to spot output that depends on order.
+
 ## What the app does
 
 - **Dashboard** — shows agents, workflows, test cases, recent runs, and pass rate in one place.

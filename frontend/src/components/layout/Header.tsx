@@ -4,7 +4,7 @@ import { Database, Menu } from 'lucide-react';
 import { apiFetch } from '../../api/client';
 
 const PAGE_TITLES: Record<string, string> = {
-  '/': 'Test runs',
+  '/': 'Dashboard',
   '/agents': 'Agents',
   '/workflows': 'Workflows',
   '/test-cases': 'Test cases',
