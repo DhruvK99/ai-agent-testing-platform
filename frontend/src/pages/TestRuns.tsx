@@ -5,7 +5,7 @@ import { getAgents } from '../api/agents';
 import { getWorkflows } from '../api/workflows';
 import { getTestCaseCounts } from '../api/testCases';
 import { createTestRun } from '../api/testRuns';
-import { useToast } from '../components/ui/Toast';
+import { useToast } from '../components/ui/toastContext';
 import type { Agent, Workflow } from '../types';
 
 export const TestRuns: React.FC = () => {

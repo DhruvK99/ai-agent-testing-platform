@@ -178,3 +178,5 @@ See [`docs/roadmap.md`](docs/roadmap.md) for the full roadmap.
 - State Leakage compares order permutations. It reports possible order sensitivity, not proof of memory leakage.
 - The app permits local and private-network agent endpoints for local testing. Add outbound allowlisting and secure credential storage before any public use.
 - The demo agents use fictional data.
+
+**License:** No license is provided. All rights are reserved.

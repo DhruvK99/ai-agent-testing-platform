@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Clock, Loader2, PlaySquare } from 'lucide-react';
 import { createTestRun, getTestRun } from '../api/testRuns';
-import { useToast } from '../components/ui/Toast';
+import { useToast } from '../components/ui/toastContext';
 import { formatDate, runPassRate, statusTone } from '../utils/format';
 import type { TestRunDetail, TestRunStatus } from '../types';
 
@@ -33,6 +33,8 @@ export const RunDetail: React.FC = () => {
   }, [runId]);
 
   useEffect(() => {
+    // Fetch on mount. State updates happen after the async request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

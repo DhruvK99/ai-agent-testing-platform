@@ -63,6 +63,8 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    // Fetch on mount. State updates happen after the async request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void load();
   }, [load]);
 

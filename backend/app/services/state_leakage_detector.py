@@ -13,7 +13,6 @@ import json
 import random
 import time
 from datetime import datetime, timezone
-from itertools import permutations as all_permutations
 from typing import Any, Callable, Iterable
 
 import httpx

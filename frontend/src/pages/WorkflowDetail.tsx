@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -21,7 +21,7 @@ import {
   updateTestCase,
   deleteTestCase,
 } from '../api/testCases';
-import { useToast } from '../components/ui/Toast';
+import { useToast } from '../components/ui/toastContext';
 
 export const WorkflowDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -52,7 +52,7 @@ export const WorkflowDetail: React.FC = () => {
   // Delete TestCase State
   const [deletingTestCase, setDeletingTestCase] = useState<TestCase | null>(null);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     if (!workflowId || isNaN(workflowId)) {
       setError('Invalid workflow ID');
       setLoading(false);
@@ -67,17 +67,20 @@ export const WorkflowDetail: React.FC = () => {
       ]);
       setWorkflow(wfData);
       setTestCases(casesData);
-    } catch (err: any) {
-      setError(err.message || 'Failed to load workflow details');
-      showToast(err.message || 'Error loading workflow', 'error');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to load workflow details';
+      setError(message);
+      showToast(message, 'error');
     } finally {
       setLoading(false);
     }
-  };
+  }, [workflowId, showToast]);
 
   useEffect(() => {
-    loadData();
-  }, [workflowId]);
+    // Fetch on mount. State updates happen after the async request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadData();
+  }, [loadData]);
 
   const handleUpdateWorkflow = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,8 +91,8 @@ export const WorkflowDetail: React.FC = () => {
       setWorkflow(updated);
       showToast('Workflow details updated');
       setIsEditWorkflowOpen(false);
-    } catch (err: any) {
-      showToast(err.message || 'Update failed', 'error');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Update failed', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -144,8 +147,8 @@ export const WorkflowDetail: React.FC = () => {
       }
       setIsTestCaseModalOpen(false);
       await loadData();
-    } catch (err: any) {
-      showToast(err.message || 'Failed to save test case', 'error');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to save test case', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -159,8 +162,8 @@ export const WorkflowDetail: React.FC = () => {
       showToast(`Test Case "${deletingTestCase.name}" deleted`);
       setDeletingTestCase(null);
       await loadData();
-    } catch (err: any) {
-      showToast(err.message || 'Failed to delete test case', 'error');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to delete test case', 'error');
     } finally {
       setSubmitting(false);
     }

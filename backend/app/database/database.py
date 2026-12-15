@@ -17,13 +17,28 @@ SessionLocal = sessionmaker(
 
 Base = declarative_base()
 
-from app.models.workflow import Workflow
-from app.models.test_case import TestCase
+from app.models.workflow import Workflow  # noqa: F401 — registers table in metadata
+from app.models.test_case import TestCase  # noqa: F401 — registers table in metadata
 from app.models.agent import Agent  # noqa: F401 — registers table in metadata
 from app.models.test_run import TestRun  # noqa: F401 — registers table in metadata
 from app.models.test_result import TestResult  # noqa: F401 — registers table in metadata
 
 from app.models.state_leakage_run import StateLeakageRun  # noqa: F401 — registers state leakage report table
+
+# The model imports above register their tables in Base.metadata. They are
+# re-exported here so static checkers do not treat them as unused.
+__all__ = [
+    "Base",
+    "SessionLocal",
+    "Workflow",
+    "TestCase",
+    "Agent",
+    "TestRun",
+    "TestResult",
+    "StateLeakageRun",
+    "create_tables",
+    "engine",
+]
 
 
 def create_tables():

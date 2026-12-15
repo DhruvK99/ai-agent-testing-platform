@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI
 from pydantic import BaseModel, Field, field_validator
 from google import genai
 from google.genai import types
@@ -252,7 +252,6 @@ def tools() -> dict[str, Any]:
 
 def _local_fallback(prompt: str) -> str:
     """Return an explicitly non-LLM answer if Gemini is temporarily unavailable."""
-    trace = _TOOL_TRACE.get()
     order_match = re.search(r"\bORD-\d{4}\b", prompt, flags=re.IGNORECASE)
     lower = prompt.lower()
 

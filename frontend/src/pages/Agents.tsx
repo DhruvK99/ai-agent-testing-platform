@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { Agent, AgentAuthType, AgentConnectionTestResult, AgentCreate, AgentUpdate } from '../types';
 import { getAgents, createAgent, updateAgent, deleteAgent, testAgentConnection } from '../api/agents';
-import { useToast } from '../components/ui/Toast';
+import { useToast } from '../components/ui/toastContext';
 
 // ---------------------------------------------------------------------------
 // Auth type options presented in the UI

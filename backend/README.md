@@ -85,7 +85,7 @@ With the agent server running, add an agent in AgentEval with these settings:
 
 Use a simple prompt such as `Where is order ORD-1042?` for connection/testing. If your AgentEval UI sends a fixed generic `Hello` prompt, the agent can answer that as a general support question too.
 
-## 4. Good prompts to show a teacher
+## 4. Sample prompts
 
 1. `Where is order ORD-1042?` — should call `lookup_order`.
 2. `Can I return order ORD-1050?` — should call `check_refund_eligibility` and explain that the sample order has not been delivered.

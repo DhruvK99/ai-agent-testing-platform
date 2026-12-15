@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   GitFork,
@@ -15,7 +15,7 @@ import {
 import type { Workflow } from '../types';
 import { getWorkflows, createWorkflow, updateWorkflow, deleteWorkflow } from '../api/workflows';
 import { getWorkflowTestCases } from '../api/testCases';
-import { useToast } from '../components/ui/Toast';
+import { useToast } from '../components/ui/toastContext';
 
 interface WorkflowWithCount extends Workflow {
   testCasesCount: number;
@@ -39,7 +39,7 @@ export const Workflows: React.FC = () => {
   const [deletingWorkflow, setDeletingWorkflow] = useState<WorkflowWithCount | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  const loadWorkflowsData = async () => {
+  const loadWorkflowsData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -55,17 +55,20 @@ export const Workflows: React.FC = () => {
         })
       );
       setWorkflows(withCounts);
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch workflows from backend');
-      showToast(err.message || 'Failed to load workflows', 'error');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to fetch workflows from backend';
+      setError(message);
+      showToast(message, 'error');
     } finally {
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
   useEffect(() => {
-    loadWorkflowsData();
-  }, []);
+    // Fetch on mount. State updates happen after the async request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadWorkflowsData();
+  }, [loadWorkflowsData]);
 
   const openCreateModal = () => {
     setEditingWorkflow(null);
@@ -98,8 +101,8 @@ export const Workflows: React.FC = () => {
       }
       setIsModalOpen(false);
       await loadWorkflowsData();
-    } catch (err: any) {
-      showToast(err.message || 'Operation failed', 'error');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Operation failed', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -114,8 +117,8 @@ export const Workflows: React.FC = () => {
       showToast(`Workflow "${deletingWorkflow.name}" deleted successfully`);
       setDeletingWorkflow(null);
       await loadWorkflowsData();
-    } catch (err: any) {
-      const message = err.message || 'Failed to delete workflow';
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to delete workflow';
       setDeleteError(message);
       showToast(message, 'error');
     } finally {

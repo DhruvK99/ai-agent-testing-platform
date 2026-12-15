@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   FileCode,
@@ -20,7 +20,7 @@ import {
   updateTestCase,
   deleteTestCase,
 } from '../api/testCases';
-import { useToast } from '../components/ui/Toast';
+import { useToast } from '../components/ui/toastContext';
 
 export const TestCases: React.FC = () => {
   const navigate = useNavigate();
@@ -53,30 +53,33 @@ export const TestCases: React.FC = () => {
   // Delete State
   const [deletingTestCase, setDeletingTestCase] = useState<TestCase | null>(null);
 
-  const loadInitialData = async () => {
+  const loadInitialData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
       const realWorkflows = await getWorkflows();
       setWorkflows(realWorkflows);
 
-      if (realWorkflows.length > 0 && targetWorkflowId === 0) {
-        setTargetWorkflowId(realWorkflows[0].id);
-      }
+      setTargetWorkflowId((prev) =>
+        prev === 0 && realWorkflows.length > 0 ? realWorkflows[0].id : prev
+      );
 
       const realTestCases = await getAllTestCases();
       setTestCases(realTestCases);
-    } catch (err: any) {
-      setError(err.message || 'Failed to fetch test cases from backend');
-      showToast(err.message || 'Error loading test cases', 'error');
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to fetch test cases from backend';
+      setError(message);
+      showToast(message, 'error');
     } finally {
       setLoading(false);
     }
-  };
+  }, [showToast]);
 
   useEffect(() => {
-    loadInitialData();
-  }, []);
+    // Fetch on mount. State updates happen after the async request resolves.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadInitialData();
+  }, [loadInitialData]);
 
   const openCreateModal = () => {
     setEditingTestCase(null);
@@ -134,8 +137,8 @@ export const TestCases: React.FC = () => {
       }
       setIsModalOpen(false);
       await loadInitialData();
-    } catch (err: any) {
-      showToast(err.message || 'Operation failed', 'error');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Operation failed', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -149,8 +152,8 @@ export const TestCases: React.FC = () => {
       showToast(`Test Case "${deletingTestCase.name}" deleted`);
       setDeletingTestCase(null);
       await loadInitialData();
-    } catch (err: any) {
-      showToast(err.message || 'Failed to delete test case', 'error');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : 'Failed to delete test case', 'error');
     } finally {
       setSubmitting(false);
     }
