@@ -1,10 +1,11 @@
 """AgentEval demo agent: Gemini-powered customer support with read-only tools.
 
-Run from the backend directory:
-    ./venv/bin/python3.14 -m uvicorn customer_support_agent:app --host 127.0.0.1 --port 8003 --reload
+Run from the backend directory with your virtual environment active:
+    python -m uvicorn customer_support_agent:app --host 127.0.0.1 --port 8003 --reload
 
-This is a teaching/demo service. Its order records and policies are fictional.
-It does not modify orders, issue refunds, or access a real commerce system.
+This is a demo agent for trying out AgentEval. Its order records and policies
+are fictional. It does not modify orders, issue refunds, or access a real
+commerce system.
 """
 from __future__ import annotations
 
